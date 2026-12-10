@@ -12,3 +12,8 @@ que, para cualquier ruta, sirva `index.html` y deje que React decida qué pintar
 
 Porque `searchParams` es estado y el estado no se toca: si lo cambias directamente, React no se entera.
 Con `new URLSearchParams(searchParams)` haces una copia, la cambias y se la pasas a `setSearchParams`, y así React actualiza la URL y repinta.
+
+## Pregunta 2
+
+Por los tags de RTK Query: `getOffers` tiene `providesTags: ["Offer"]` y `createOffer` tiene `invalidatesTags: ["Offer"]`.
+Cuando se crea la oferta, RTK Query marca las ofertas como viejas, las vuelve a pedir solo y `OfferList` se repinta: se comunican a través de la caché, no entre ellos.

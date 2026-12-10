@@ -2,13 +2,16 @@ import { Link, useParams } from "react-router";
 import { useGetListingQuery } from "../../app/api";
 import { CATEGORY_LABELS, formatPrice } from "../../app/labels";
 import { Loading } from "../../components/ui/Loading";
+import { OfferForm } from "../offers/OfferForm";
 import { OfferList } from "../offers/OfferList";
+import { useCurrentUser } from "../users/CurrentUserContext";
 import { StatusBadge } from "./StatusBadge";
 import styles from "./ListingDetailPage.module.css";
 
 export function ListingDetailPage() {
   const { id = "" } = useParams(); // en /listings/listing-1, id vale "listing-1"
   const { data: listing, isLoading, isError } = useGetListingQuery(id);
+  const { user } = useCurrentUser(); // los hooks, siempre arriba: antes de cualquier return
 
   if (isLoading) {
     return <Loading text="Cargando anuncio..." />;
@@ -23,6 +26,8 @@ export function ListingDetailPage() {
       </>
     );
   }
+
+  const isSeller = listing.seller.id === user.id; // ¿el anuncio es mío?
 
   return (
     <>
@@ -56,6 +61,13 @@ export function ListingDetailPage() {
         </article>
 
         <aside className={styles.side}>
+          {/* El vendedor no oferta por lo suyo (en la Parte 5 verá otra cosa) */}
+          {!isSeller &&
+            (listing.status === "AVAILABLE" ? (
+              <OfferForm listingId={listing.id} />
+            ) : (
+              <p className="loading">Este anuncio ya no admite ofertas.</p>
+            ))}
           {/* OfferList pide sus propios datos (GET /offers?listingId=...) */}
           <OfferList listingId={listing.id} />
         </aside>
