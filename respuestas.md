@@ -17,3 +17,8 @@ Con `new URLSearchParams(searchParams)` haces una copia, la cambias y se la pasa
 
 Por los tags de RTK Query: `getOffers` tiene `providesTags: ["Offer"]` y `createOffer` tiene `invalidatesTags: ["Offer"]`.
 Cuando se crea la oferta, RTK Query marca las ofertas como viejas, las vuelve a pedir solo y `OfferList` se repinta: se comunican a través de la caché, no entre ellos.
+
+## Pregunta 3
+
+Cambia la columna de la derecha: con Luis (el vendedor) sale "Tu anuncio" y con Ana sale "Hacer una oferta". La ficha se entera porque lee el usuario con `useCurrentUser()` (que usa `useContext`), y cuando cambia el contexto React la repinta sola.
+El anuncio no se vuelve a pedir: en la pestaña Red no sale ninguna petición nueva, porque ya está en la caché de RTK Query y solo se recalcula `isSeller`.
