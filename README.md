@@ -1,32 +1,68 @@
-# React + TypeScript + Vite
+# Rastro · web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web de Rastro, la app de compraventa de segunda mano: ver anuncios, filtrarlos, hacer ofertas, publicar un anuncio y cambiarle el precio o borrarlo.
 
-Currently, two official plugins are available:
+Hecha con React 19 + TypeScript (Vite), Redux Toolkit + RTK Query, React Router, React Hook Form + Zod y CSS Modules.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Web publicada: https://rastro-skybisix.netlify.app
+- Versión con json-server (primera parte): etiqueta `v1-json-server`
 
-## React Compiler
+## Cómo arrancarla
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Necesitas Node.js 24.
 
-## Expanding the Oxlint configuration
+1. Instala las dependencias:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+   ```bash
+   npm install
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. Crea el `.env` a partir del ejemplo:
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Arranca la API falsa (json-server, puerto 3001) en una terminal:
+
+   ```bash
+   npm run api
+   ```
+
+4. Arranca la web en otra terminal y abre http://localhost:5173:
+
+   ```bash
+   npm run dev
+   ```
+
+Si llenas `db.json` de pruebas, vuelve a los datos iniciales con `cp db.initial.json db.json` (con json-server parado).
+
+## Usuarios
+
+No hay login: el desplegable **"Soy..."** de la cabecera simula quién eres (Ana García, Luis Martín, Marta Ruiz, Hugo Sanz o Sara López). Se guarda en `localStorage`.
+
+## Páginas
+
+### Listado con filtros
+
+Filtros por categoría, ciudad y precio máximo, guardados en la URL (`/?category=Phones&maxPrice=200`).
+
+![Listado con filtros](docs/screenshots/listing-filters.png)
+
+### Ficha como comprador
+
+Datos del anuncio, formulario para ofertar y lista de ofertas.
+
+![Ficha como comprador](docs/screenshots/detail-buyer.png)
+
+### Ficha como vendedor
+
+Cambiar el precio (`PATCH`) y borrar el anuncio (`DELETE`).
+
+![Ficha como vendedor](docs/screenshots/detail-seller.png)
+
+### Publicar
+
+Formulario con React Hook Form y validación con Zod.
+
+![Publicar un anuncio](docs/screenshots/new-listing.png)
